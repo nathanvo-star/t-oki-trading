@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm-white: #f9f9f7;
+  --color-charcoal: #1a1a1a;
+  --color-gold: #c5a47e;
+  --color-gold-light: #d4b895;
+  --color-gold-dark: #a38563;
+  
+  --font-playfair: var(--font-playfair);
+  --font-inter: var(--font-inter);
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Global Reset & Base Styles */
+body {
+  @apply bg-warm-white text-charcoal font-sans;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-warm-white;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gold/50 rounded-full hover:bg-gold/80 transition-colors;
+}
+
+/* Text Selection */
+::selection {
+  @apply bg-gold/20 text-charcoal;
+}
